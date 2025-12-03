@@ -9,6 +9,9 @@ import deleteFinanceSlice from "@/features/finances/delete-finance/slices/delete
 import getAttendanceSlice from "@/features/attendances/get-attendances/slices/get-attendances.slice";
 import deleteAttendanceSlice from "@/features/attendances/delete-attendance/slices/delete-attendance.slice";
 import addAttendanceSlice from "@/features/attendances/add-attendance/slices/add-attendance.slice";
+import getProgramsSlice from "@/features/programs/get-programs/slices/get-programs.slice";
+import addProgramSlice from "@/features/programs/add-program/slices/add-program.slice";
+import deleteProgramSlice from "@/features/programs/delete-program/slices/delete-program.slice";
 
 const rootReducer = {
   exampleSlice,
@@ -22,6 +25,9 @@ const rootReducer = {
   getAttendanceSlice,
   addAttendanceSlice,
   deleteAttendanceSlice,
+  getProgramsSlice,
+  addProgramSlice,
+  deleteProgramSlice,
 };
 
 export default rootReducer;

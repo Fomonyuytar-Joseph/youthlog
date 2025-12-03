@@ -8,7 +8,7 @@ export async function GET(req: Request) {
   try {
     const year = searchParams.get("year");
     const month = searchParams.get("month");
-    console.log("Filter Params:", { year, month });
+    // console.log("Filter Params:", { year, month });
 
     // Build a date filter
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
