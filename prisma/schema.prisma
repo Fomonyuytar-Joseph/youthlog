@@ -49,6 +49,7 @@ model Program {
   review          String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+  status          ProgramStatus @default(UPCOMING)
 }
 
 model Finance {
@@ -105,4 +106,10 @@ enum OccupationType {
 enum GenderType {
   MALE
   FEMALE
+}
+
+enum ProgramStatus {
+  UPCOMING
+  COMPLETED
+  CANCELLED
 }
