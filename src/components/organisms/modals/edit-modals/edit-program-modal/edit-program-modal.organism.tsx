@@ -12,13 +12,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useState, useEffect } from "react";
-import { ProgramType } from "@/types/programs.type";
+import { ProgramResponseType } from "@/types/programs.type";
 
 interface EditProgramModalProps {
   isOpen: boolean;
   setIsOpen?: React.Dispatch<React.SetStateAction<boolean>>;
-  program: ProgramType | null;
-  onSave: (updatedProgram: ProgramType) => void;
+  program: ProgramResponseType | null;
+  onSave: (updatedProgram: ProgramResponseType) => void;
 }
 
 export const EditProgramModal: React.FC<EditProgramModalProps> = ({
@@ -27,7 +27,7 @@ export const EditProgramModal: React.FC<EditProgramModalProps> = ({
   program,
   onSave,
 }) => {
-  const [formData, setFormData] = useState<ProgramType | null>(null);
+  const [formData, setFormData] = useState<ProgramResponseType | null>(null);
 
   useEffect(() => {
     if (program) setFormData(program);
@@ -41,7 +41,7 @@ export const EditProgramModal: React.FC<EditProgramModalProps> = ({
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSelectChange = (field: keyof ProgramType, value: string) => {
+  const handleSelectChange = (field: keyof ProgramResponseType, value: string) => {
     if (!formData) return;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     setFormData({ ...formData, [field]: value as any });
@@ -86,7 +86,7 @@ export const EditProgramModal: React.FC<EditProgramModalProps> = ({
             name="attendanceCount"
             type="number"
             placeholder="Attendance"
-            value={formData.attendanceCount}
+            value={formData.totalAttendance}
             onChange={handleChange}
           />
         </div>

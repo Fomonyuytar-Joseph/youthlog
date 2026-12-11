@@ -4,12 +4,12 @@ import { createSlice } from "@reduxjs/toolkit";
 import { getProgramsThunk } from "../thunks/get-programs.thunks";
 
 interface GetProgramsState {
-  Programs: ProgramResponseType[] | null;
+  programs: ProgramResponseType[] | null;
   requestResponse: ApiRequestDataType;
 }
 
 const initialState: GetProgramsState = {
-  Programs: [] as ProgramResponseType[],
+  programs: [] as ProgramResponseType[],
   requestResponse: {
     status: ApiRequestStatus.IDLE,
     data: [],
@@ -32,7 +32,8 @@ const getProgramsSlice = createSlice({
       .addCase(getProgramsThunk.fulfilled, (state, action) => {
         state.requestResponse.status = ApiRequestStatus.FULFILLED;
         state.requestResponse.data = action.payload;
-        state.Programs = action.payload.Programs; 
+        state.programs = action.payload; 
+        
   
       })
       .addCase(getProgramsThunk.rejected, (state, action) => {

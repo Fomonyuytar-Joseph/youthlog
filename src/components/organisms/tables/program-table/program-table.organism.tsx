@@ -34,17 +34,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ProgramType } from "@/types/programs.type";
+import { ProgramResponseType } from "@/types/programs.type";
 import { formatDate } from "@/lib/utils/formatDate";
 
 interface ProgramTableProps {
-  data: ProgramType[];
-  handleDelete: (program: ProgramType) => void;
-  handleEdit : (program: ProgramType) => void
+  data: ProgramResponseType[];
+  handleDelete: (program: ProgramResponseType) => void;
+  handleEdit: (program: ProgramResponseType) => void;
 }
 
 const ProgramTable: React.FC<ProgramTableProps> = ({ data, handleDelete ,handleEdit }) => {
-  const columns: ColumnDef<ProgramType>[] = [
+  const columns: ColumnDef<ProgramResponseType>[] = [
     {
       id: "select",
       header: ({ table }) => (
@@ -112,11 +112,11 @@ const ProgramTable: React.FC<ProgramTableProps> = ({ data, handleDelete ,handleE
         return (
           <div
             className={`capitalize w-fit text-xs rounded-full px-2 py-1 ${
-              status === "completed"
+              status === "COMPLETED"
                 ? "text-green-800 bg-green-100"
-                : status === "upcoming"
-                ? "text-blue-800 bg-blue-100"
-                : "text-red-800 bg-red-100"
+                : status === "UPCOMING"
+                  ? "text-blue-800 bg-blue-100"
+                  : "text-red-800 bg-red-100"
             }`}
           >
             {row.getValue("status")}
@@ -150,7 +150,10 @@ const ProgramTable: React.FC<ProgramTableProps> = ({ data, handleDelete ,handleE
 
         return (
           <div className="flex items-center gap-4">
-            <Button className="bg-green-100 hover:bg-green-100 cursor-pointer" onClick={() => handleEdit(row.original)}>
+            <Button
+              className="bg-green-100 hover:bg-green-100 cursor-pointer"
+              onClick={() => handleEdit(row.original)}
+            >
               <UserRoundPen color="#15803d" />
             </Button>
             <Button

@@ -32,10 +32,10 @@ export type ProgramResponseType ={
 export type ProgramRequestType = {
   name: string;
   date: string;
-  status: "upcoming" | "completed" | "cancelled";
+  status: "UPCOMING" | "COMPLETED" | "CANCELLED";
   description?: string;
   review?: string;
-  totalAttendance?: string | number;
+  totalAttendance?: number;
 };
 
 export type GetProgramsRequestType = {

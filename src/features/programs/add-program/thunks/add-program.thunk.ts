@@ -12,7 +12,7 @@ export const addProgramThunk = createAsyncThunk(
         status: programData.status,
         description: programData.description,
         review: programData.review,
-        totalAttendance: programData.totalAttendance,
+        totalAttendance: Number(programData.totalAttendance),
       });
       return res.data; // should return program info
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
